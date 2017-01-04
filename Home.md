@@ -16,7 +16,7 @@ file.loadAttributes((error, file) => {
 
 ## API documentation:
 
-* [mega](MEGA): the module entry point
+* [MEGA](MEGA): the module entry point
 * [Storage](Storage): creates a logged in connection instance to MEGA
 * [File](File): allows access to *shared* files and folders
 * [MutableFile](MutableFile): extends File allowing to change file metadata
