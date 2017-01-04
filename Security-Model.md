@@ -4,7 +4,7 @@ The Web Platform security model is something like "always trust on the server". 
 
 So a website is only safe as if the server serving it isn't compromised. Doesn't matter if you use HTTPS or do client side checksums checks (like MEGA do, those are just [security theater](https://en.wikipedia.org/wiki/Security_theater)) because if some of the checked resources can be tampered nothing stops the verification script also being tampered. Even long caching the verification script, enforcing it with service workers or anything similar will not work, because the server will have the priority.
 
-TL;DR: don't use [`Storage`](Storage.md) in a web page.
+TL;DR: don't use [`Storage`](Storage) in a web page.
 
 ## Encryption keys are optional in some cases
 
@@ -44,4 +44,4 @@ What it means? XORing the thumbnail and preview images ciphertext will result th
 
 Not all data is authenticated: thumbnails and preview images are encrypted and decrypted without any authentication. Files are authenticated via MAC then Encrypt, [which isn't good](http://crypto.stackexchange.com/a/205). The MAC algorithm used allows IVs, but is uncommon: it consists of repeatedly XORing the plaintext with the IV, then encrypting the result with the file key (using AES-ECB). Attributes are worse: the only check is if the decrypted data starts with `MEGA{"`.
 
-[Some people find 128 bit keys are too low](https://twitter.com/sc00bzt/status/293128359809011713), even if [it's unbreakable](http://crypto.stackexchange.com/a/3623/25619).
+[Some people find 128 bit keys are too low](https://twitter.com/sc00bzt/status/293128359809011713), even if [it's unbreakable](https://crypto.stackexchange.com/a/3623).
