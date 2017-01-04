@@ -36,13 +36,13 @@ If an object is passed it needs to have the options below:
 * `directory` - Boolean if file is directory.
 * `children` - Array of files for directories.
 
-✝ Those values are null or undefined when an encryption key isn't specified. See [security model](security-model.md) for more information.
+✝ Those values are null or undefined when an encryption key isn't specified. See [security model](security-model) for more information.
 
 ## Methods:
 
 ### `.loadAttributes(callback)`
 
-Load and decrypt file attributes. Attributes normally contain file name (`'n'`) but is possible to put anything there, as long it can be encoded as JSON. Isn't needed for files loaded from logged sessions. Trying to call it in a [`MutableFile`](mutable-file.md) will throw an error.
+Load and decrypt file attributes. Attributes normally contain file name (`'n'`) but is possible to put anything there, as long it can be encoded as JSON. Isn't needed for files loaded from logged sessions. Trying to call it in a [`MutableFile`](mutable-file) will throw an error.
 
 ```javascript
 mega.file(...).loadAttributes((err, file) => {
