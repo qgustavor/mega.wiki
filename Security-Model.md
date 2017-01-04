@@ -26,7 +26,8 @@ MEGA only encrypts the following data:
 
 The following data are not encrypted:
 
-* File sizes, upload dates, IPs, user agents (as many services do)
+* File sizes, upload dates, IPs, user agents
+  (is hard to avoid this data being collected)
 * Folder structure
 * Sharing info
 * If a file was or not an thumbnail or preview image
