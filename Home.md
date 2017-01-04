@@ -6,7 +6,7 @@ import mega from 'mega'
 const file = mega.file('https://mega.nz/#!N90lwbqL!MkbqwNRYPF4uFCN35zetE3PHOzP-NQc20hasZxPg5k8')
 
 file.loadAttributes((error, file) => {
-  console.log(file.name) // 'text.txt'
+  console.log(file.name) // 'test.txt'
   console.log(file.size) // 85 (bytes)
 
   file.download((err, data) => {
@@ -16,7 +16,7 @@ file.loadAttributes((error, file) => {
 })
 ```
 
-[Try the example above on CodePen](https://codepen.io/qgustavor/pen/YNPPqv?editors=0012)
+*[Try the example above on CodePen](https://codepen.io/qgustavor/pen/YNPPqv?editors=0012)*
 
 ## API documentation:
 
