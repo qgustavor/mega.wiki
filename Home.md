@@ -1,18 +1,22 @@
 ## Quick start:
 
 ```javascript
-import {createWriteStream} from 'fs'
-import {File} from 'mega'
+import mega from 'mega'
 
-const file = File.fromURL('https://mega.nz/#!MAsFwa4b!d8o1uz6SffMAATSQmERLIYITkyc-eTbKQ6xqI3IQSms')
+const file = mega.file('https://mega.nz/#!N90lwbqL!MkbqwNRYPF4uFCN35zetE3PHOzP-NQc20hasZxPg5k8')
 
 file.loadAttributes((error, file) => {
-  console.log(file.name) // big-buck-bunny_trailer.webm
-  console.log(file.size) // 2.1MB (in bytes)
+  console.log(file.name) // 'text.txt'
+  console.log(file.size) // 85 (bytes)
 
-  file.download().pipe(createWriteStream(file.name))
+  file.download((err, data) => {
+    if (err) throw err
+    console.log(data.toString()) // "MEGA", in ASCII art
+  })
 })
 ```
+
+[Try the example above on CodePen](https://codepen.io/qgustavor/pen/YNPPqv?editors=0012)
 
 ## API documentation:
 
