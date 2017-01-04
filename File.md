@@ -73,29 +73,28 @@ This function downloads files using chunked multiple parallel connections to spe
 
 ## Examples:
 
-Loading a file by the share URL:
-
-```javascript
-const file = mega.file('https://mega.nz/#!some-file')
-
-```
-
-Loading a folder by the share URL:
-
-```javascript
-const folder = mega.file('https://mega.nz/#F!some-folder')
-```
+An example of loading a file by the share URL and downloading it can be seen on [Quick Start](https://github.com/qgustavor/mega/wiki#quick-start).
 
 Loading a shared folder structure using `.loadAttributes`:
 
 ```javascript
-const folder = mega.file('https://mega.nz/#F!...').loadAttributes((err, folder) => {
-  if (err) throw err
-  // Folder name is `folder.name`
-  // Files are in the `folder.children` array
-  const file = folder.children[0]
+const folder = mega.file('https://mega.nz/#F!05tCjaAL!vvW0A_hWjGTnKdG0pGNanw')
 
-  // Files can be used as normal shared files
-  file.download().pipe(fs.createWriteStream(file.name))
+folder.loadAttributes((err, folder) => {
+  if (err) throw err
+  console.log(folder.name) // 'Test Folder'
+
+  // Get the first file in the folder
+  const file = folder.children[0]
+  console.log(file.name) // "hello-world.txt"
+  console.log(file.size) // 12 (bytes)
+
+  // Files can be used as normal shared files, for example:
+  file.download((err, data) => {
+    if (err) throw err
+    console.log(data.toString()) // "Hello World!"
+  })
 })
 ```
+
+*[Try the example above on CodePen](https://codepen.io/qgustavor/pen/XpJJRR?editors=0012)*
