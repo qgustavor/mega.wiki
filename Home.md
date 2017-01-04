@@ -16,11 +16,11 @@ file.loadAttributes((error, file) => {
 
 ## API documentation:
 
-* [mega](https://github.com/qgustavor/mega/wiki/mega): the module entry point
-* [Storage](https://github.com/qgustavor/mega/wiki/storage): creates a logged in connection instance to MEGA
-* [File](https://github.com/qgustavor/mega/wiki/file): allows access to *shared* files and folders
-* [MutableFile](https://github.com/qgustavor/mega/wiki/mutablefile): extends File allowing to change file metadata
+* [mega](MEGA): the module entry point
+* [Storage](Storage): creates a logged in connection instance to MEGA
+* [File](File): allows access to *shared* files and folders
+* [MutableFile](MutableFile): extends File allowing to change file metadata
 
 ## Implementation notes:
 
-* [Security model](https://github.com/qgustavor/mega/wiki/security-model)
+* [Security model](Security-Model)
