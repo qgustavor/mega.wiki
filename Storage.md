@@ -4,12 +4,12 @@ Creates a logged in connection instance to MEGA.
 
 ```javascript
 // CommonJS
-const mega = require('mega')
+const mega = require('megajs')
 let storage = mega(options)
 let storage = mega.Storage(options, [callback])
 
 // ES Modules
-import { Storage } from 'mega'
+import { Storage } from 'megajs'
 let storage = new Storage(options, [callback])
 ```
 
