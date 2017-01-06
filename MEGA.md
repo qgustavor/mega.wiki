@@ -12,7 +12,7 @@ Alias to [`File`](File)
 
 Alias to [`File.fromURL`](File)
 
-## `mega.encrypt([key])` / `mega.decrypt(key)`
+## `encrypt([key])` / `decrypt(key)`
 
 Lower level duplex streams. Takes in encrypted file data and outputs decrypted data and vice versa. Also does MAC verification / generation.
 
