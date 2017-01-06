@@ -1,9 +1,9 @@
 ## Quick start:
 
 ```javascript
-import mega from 'mega'
+import { File } from 'megajs'
 
-const file = mega.file('https://mega.nz/#!N90lwbqL!MkbqwNRYPF4uFCN35zetE3PHOzP-NQc20hasZxPg5k8')
+const file = File.fromURL('https://mega.nz/#!N90lwbqL!MkbqwNRYPF4uFCN35zetE3PHOzP-NQc20hasZxPg5k8')
 
 file.loadAttributes((error, file) => {
   console.log(file.name) // 'test.txt'
