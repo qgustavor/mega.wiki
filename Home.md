@@ -3,15 +3,15 @@
 ```javascript
 import { File } from 'megajs'
 
-const file = File.fromURL('https://mega.nz/#!N90lwbqL!MkbqwNRYPF4uFCN35zetE3PHOzP-NQc20hasZxPg5k8')
+const file = File.fromURL('some folder url')
 
 file.loadAttributes((error, file) => {
-  console.log(file.name) // 'test.txt'
-  console.log(file.size) // 85 (bytes)
+  console.log(file.name) // file name
+  console.log(file.size) // file size in bytes
 
   file.download((err, data) => {
     if (err) throw err
-    console.log(data.toString()) // "MEGA", in ASCII art
+    console.log(data.toString()) // file contents
   })
 })
 ```
