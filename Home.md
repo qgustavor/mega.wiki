@@ -3,7 +3,7 @@
 ```javascript
 import { File } from 'megajs'
 
-const file = File.fromURL('some folder url')
+const file = File.fromURL('some file url')
 
 file.loadAttributes((error, file) => {
   console.log(file.name) // file name
