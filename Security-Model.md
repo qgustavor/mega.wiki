@@ -40,8 +40,6 @@ Because it makes testing easier and allows password-based keys but when security
 
 It don't uses salts or IVs for most functions. In general there isn't any problem because keys are generated randomly and usually used only once. Except on attributes, thumbnail/preview images and files, which all of those use the same key.
 
-What it means? XORing the thumbnail and preview images ciphertext will result the same as XORing the plaintexts. Because the format for thumbnail images is fixed (120x120px JPEG) the preview image headers can be leaked. (Well, I don't tested it yet, but seems it's possible).
-
 Not all data is authenticated: thumbnails and preview images are encrypted and decrypted without any authentication. Files are authenticated via MAC then Encrypt, [which isn't good](http://crypto.stackexchange.com/a/205). The MAC algorithm used allows IVs, but is uncommon: it consists of repeatedly XORing the plaintext with the IV, then encrypting the result with the file key (using AES-ECB). Attributes are worse: the only check is if the decrypted data starts with `MEGA{"`.
 
 [Some people find 128 bit keys are too low](https://twitter.com/sc00bzt/status/293128359809011713), even if [it's unbreakable](https://crypto.stackexchange.com/a/3623).
