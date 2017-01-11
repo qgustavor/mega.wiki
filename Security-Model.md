@@ -30,7 +30,7 @@ The following data are not encrypted:
   (is hard to avoid this data being collected)
 * Folder structure
 * Sharing info
-* If a file was or not an thumbnail or preview image
+* If a file was or not a thumbnail or preview image
 
 ## This library allows non-random keys
 
