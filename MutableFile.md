@@ -33,6 +33,8 @@ Upload a file to the folder. You can pass in buffer data or just pipe data into 
 
 Thumbnail images are 120px x 120px JPEG images with 70% quality. Preview images are JPEG images with a maximum width and height size of 1000px and 75% quality.
 
+By the way: currently the web client doesn't verifies the file format, it only loads the image into a  `<img>`, so you can upload even a animated gif, but as it can break things (like the mobile clients and future versions of the web client) avoid doing that.
+
 Note that this library don't generates neither preview or thumbnail images, only provides a way to uploading those. Those can be generated in Node using ImageMagick or GraphicsMagick and in browser using `<canvas>`.
 
 ### `.mkdir(options | name, callback)`
