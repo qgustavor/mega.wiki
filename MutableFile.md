@@ -12,7 +12,7 @@ storage.root.children[0] // the first file in the root of the storage
 
 ## Methods:
 
-### `.upload(options | name, [buffer], [callback])`
+### `file.upload(options | name, [buffer], [callback])`
 
 Uploads a file to 
 
@@ -37,7 +37,7 @@ By the way: currently the web client doesn't verifies the file format, it only l
 
 Note that this library don't generates neither preview or thumbnail images, only provides a way to uploading those. Those can be generated in Node using ImageMagick or GraphicsMagick and in browser using `<canvas>`.
 
-### `.mkdir(options | name, callback)`
+### `file.mkdir(options | name, callback)`
 
 ```javascript
 folder.mkdir('dirname', (err, file) => { ... })
@@ -51,7 +51,7 @@ Create a new folder inside the current folder.
 * `attributes`: object of file attributes
 * `key`: encryption key, Buffer or string; 256bit; only used internally (when sharing folders other key is used)
 
-### `.link([options], callback)` / `.shareFolder([options], callback)`
+### `file.link([options], callback)` / `.shareFolder([options], callback)`
 
 Make download link for a file or folder. `.shareFolder` only works for folders, `.link` works for both (but calls `.shareFolder` internally).
 
@@ -96,7 +96,7 @@ file.setAttributes({someAttribute: someValue}, (err) => {
 })
 ```
 
-### `.uploadAttribute(type, [buffer|stream], [callback])`
+### `file.uploadAttribute(type, [buffer|stream], [callback])`
 
 Upload a thumbnail or preview image to the existent file. Fails if the node is a folder.
 
