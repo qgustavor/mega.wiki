@@ -91,10 +91,16 @@ file.moveTo(storage.root, (err) => {
 Set the the attributes of a object. Doesn't remove the current ones, but can overwrite those.
 
 ```javascript
-file.attributes({someAttribute: someValue}, (err) => {
+file.setAttributes({someAttribute: someValue}, (err) => {
   // attribute was set
 })
 ```
+
+### `.uploadAttribute(type, [buffer|stream], [callback])`
+
+Upload a thumbnail or preview image to the existent file. Fails if the node is a folder.
+
+The argument `type` can be a string (`thumbnail` or `preview`) or a integer (`0` and `1`).
 
 ### `file.rename(newFileName, callback)`
 
