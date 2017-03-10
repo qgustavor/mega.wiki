@@ -12,7 +12,7 @@ storage.root.children[0] // the first file in the root of the storage
 
 ## Methods:
 
-### `file.upload(options | name, [buffer], [callback])`
+### `.upload(options | name, [buffer], [callback])`
 
 Uploads a file to 
 
@@ -37,7 +37,7 @@ By the way: currently the web client doesn't verifies the file format, it only l
 
 Note that this library don't generates neither preview or thumbnail images, only provides a way to uploading those. Those can be generated in Node using ImageMagick or GraphicsMagick and in browser using `<canvas>`.
 
-### `file.mkdir(options | name, callback)`
+### `.mkdir(options | name, callback)`
 
 ```javascript
 folder.mkdir('dirname', (err, file) => { ... })
@@ -51,7 +51,7 @@ Create a new folder inside the current folder.
 * `attributes`: object of file attributes
 * `key`: encryption key, Buffer or string; 256bit; only used internally (when sharing folders other key is used)
 
-### `file.link([options], callback)` / `.shareFolder([options], callback)`
+### `.link([options], callback)` / `.shareFolder([options], callback)`
 
 Make download link for a file or folder. `.shareFolder` only works for folders, `.link` works for both (but calls `.shareFolder` internally).
 
@@ -66,7 +66,7 @@ Supported options:
 * `noKey`: set `true` to return a url without an encryption key
 * `key`: works only for folders, encryption key, can be a string or buffer, 128 bit
 
-### `file.delete(permanent, callback)`
+### `.delete(permanent, callback)`
 
 Delete file, permanently if `permanent` is true, otherwise file is moved to rubbish bin.
 
@@ -76,7 +76,7 @@ file.delete((err) => {
 })
 ```
 
-### `file.moveTo(target, callback)`
+### `.moveTo(target, callback)`
 
 Move a file to target, which can be a folder object or it's nodeId.
 
@@ -86,7 +86,7 @@ file.moveTo(storage.root, (err) => {
 })
 ```
 
-### `file.setAttributes(attributes, callback)`
+### `.setAttributes(attributes, callback)`
 
 Set the the attributes of a object. Doesn't remove the current ones, but can overwrite those.
 
@@ -96,13 +96,13 @@ file.setAttributes({someAttribute: someValue}, (err) => {
 })
 ```
 
-### `file.uploadAttribute(type, [buffer|stream], [callback])`
+### `.uploadAttribute(type, [buffer|stream], [callback])`
 
 Upload a thumbnail or preview image to the existent file. Fails if the node is a folder.
 
 The argument `type` can be a string (`thumbnail` or `preview`) or a integer (`0` and `1`).
 
-### `file.rename(newFileName, callback)`
+### `.rename(newFileName, callback)`
 
 Rename a file.
 
@@ -112,7 +112,7 @@ file.rename('hello-world.txt', (err) => {
 })
 ```
 
-### `file.setLabel(label, callback)`
+### `.setLabel(label, callback)`
 
 Set file's label, where `label` can be a number between 0 and 7 or a valid label color from `File.LABEL_NAMES` ('red', 'orange', 'yellow', 'green', 'blue', 'purple' and 'grey').
 
@@ -122,7 +122,7 @@ file.setLabel('red', (err) => {
 })
 ```
 
-### `file.setFavorite(isFavorite, callback)`
+### `.setFavorite(isFavorite, callback)`
 
 Set file as favorite is `isFavorite` is `true`
 
