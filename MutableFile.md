@@ -64,7 +64,7 @@ file.link((err, url) => {
 Supported options:
 
 * `noKey`: set `true` to return a url without an encryption key
-* `key`: works only for folders, encryption key, can be a string or buffer, 128 bit
+* `key`: only works for folders, encryption key, can be a string or buffer, 128 bit
 
 ### `.delete(permanent, callback)`
 
