@@ -70,6 +70,9 @@ This function downloads files using chunked multiple parallel connections to spe
 * `initialChunkSize`: first chunk size, in bytes (default: 128KB);
 * `chunkSizeIncrement`: how many bytes to increment each time (default: 128KB);
 * `maxChunkSize`: maximum chunk size, in bytes (max 1MB);
+* `returnCiphertext`: if `true` the ciphertext will be returned, which can be decrypted later using [`decrypt`](https://github.com/qgustavor/mega/wiki/MEGA#encryptkey--decryptkey) function.
+
+The download function also support `start` and `end` options, like [`fs.createReadStream`](https://nodejs.org/api/fs.html#fs_fs_createreadstream_path_options).
 
 ## Examples:
 
