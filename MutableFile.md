@@ -14,8 +14,6 @@ storage.root.children[0] // the first file in the root of the storage
 
 ### `.upload(options | name, [buffer], [callback])`
 
-Uploads a file to 
-
 ```javascript
 fs.createReadStream('myfile.txt').pipe(folder.upload('myfile.txt'))
 ```
