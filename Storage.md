@@ -5,8 +5,8 @@ Creates a logged in connection instance to MEGA.
 ```javascript
 // CommonJS
 const mega = require('megajs')
-let storage = mega(options)
-let storage = mega.Storage(options, [callback])
+let storage = mega(options, [callback])
+let storage = new mega.Storage(options, [callback])
 
 // ES Modules
 import { Storage } from 'megajs'
