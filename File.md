@@ -5,12 +5,12 @@ Allow accessing **shared** MEGA files and folders.
 ```javascript
 // CommonJS
 const mega = require('megajs')
-let file = mega.file(url | options)
-let file = mega.File(options)
+let file = mega.file(url)
+let file = new mega.File(options)
 
 // ES Modules
 import { File } from 'megajs'
-let file = File.fromURL(url | options)
+let file = File.fromURL(url)
 let file = new File(options)
 ```
 
