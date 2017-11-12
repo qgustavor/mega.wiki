@@ -30,7 +30,7 @@ If an object is passed it needs to have the options below:
 * `attributes` - Object of attributes✝
 * `size` - File size
 * `key` - File key(buffer)✝
-* `timestamp` - File creation time
+* `timestamp` - File creation time (unix timestamp in seconds)
 * `nodeId` - File ID
 * `downloadId` - Link ID to file. Only if created from link.
 * `directory` - Boolean if file is directory.
