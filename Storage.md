@@ -44,6 +44,10 @@ Only loaded after `readyCallback()` or `ready` event fires.
 
 Reloads files tree. No need to call this if `autoload` is used.
 
+### `.login(cb)`
+
+Logins to MEGA. No need to call this if `autologin` is used.
+
 ## Events:
 
 These events fire on file changes when `keepalive` is used. The changes can be triggered from any session connected to the same account.
