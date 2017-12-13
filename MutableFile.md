@@ -1,6 +1,6 @@
 Extends [`File`](File) adding methods that are only available when logged in.
 
-**Please note:** what are mutable are the attributes of the files and folders, **not** their contents, as MEGA don't support it yet.
+**Please note:** what are mutable are the attributes of the files and folders, **not** their contents, as this library don't support this and, at the time of writing, MEGA don't support it.
 
 ## Basic syntax:
 
