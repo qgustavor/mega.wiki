@@ -1,0 +1,101 @@
+# Setting request configuration
+
+[request](https://www.npmjs.com/package/request) is used to handle HTTP(s) connections with MEGA servers. It can be configured like this:
+
+```javascript
+// Get a File or Storage object
+let file = File.fromURL(url)
+let storage = new Storage(options, callback)
+
+// The request module can be acessed using:
+file.api.requestModule
+storage.api.requestModule
+
+// It can be overwritten, so if you need to set up a proxy
+file.api.requestModule = file.api.requestModule.defaults({
+  proxy: 'your proxy url'
+})
+
+// Storage logins up automatically, so if you may want to disable autologin
+storage = new Storage({ ..., autologin: false })
+// configure request like shown above then login
+storage.login(callback)
+```
+
+# Resuming a download
+
+When a download fails it will stop the stream. You need to create other stream in order to resume it:
+
+```javascript
+let file = File.fromURL(url)
+let filename = 'filename.ext'
+
+let start = fs.statSync(filename).size
+
+file.download({ start })
+.pipe(fs.createWriteStream(filename, {
+  flags: 'r+', // <= set it to prevent it from overwriting the file
+  start
+}))
+```
+
+# Downloading then decrypting
+
+If you want to download then decrypt, not the two at the same time, then do the following:
+
+```javascript
+let file = File.fromURL(url)
+
+// Download it using cipher
+file.download({ cipher: true })
+.pipe(fs.createWriteStream('filename.ext.enc'))
+
+// Later decrypt it using decrypt
+fs.readFileStream('filename.ext.enc')
+.pipe(decrypt('base64 file key'))
+.pipe(fs.createWriteStream('filename.ext'))
+```
+
+I find hard someone having to do that, but maybe it's useful for someone as seems [tonistiigi](https://github.com/tonistiigi/mega) supported it (by exporting the `decrypt` function).
+
+# Uploading without encryption
+
+Make MEGA work like any other Cloud Hosting Service and save CPU cycles by not encrypting files.
+
+```javascript
+let storage = new Storage(options, callback)
+
+// Wait for callback, then:
+storage.upload({
+  uploadCiphertext: true,
+  // key will be used to encrypt the attributes
+  key: crypto.randomBytes(32)
+})
+```
+
+# Encrypting then uploading
+
+Maybe you want to encrypt in your air gapped fast computer then upload from a slow internet connected one:
+
+```javascript
+// In the fast air gapped computer
+let encryptStream = encrypt()
+fs.readFileStream('filename.ext.enc')
+.pipe(encryptStream)
+.pipe(fs.createWriteStream('filename.ext'))
+
+encryptStream.on('end', () => {
+  console.log(encryptStream.key.toString('hex'))
+})
+
+// In the slow internet connected computer
+let storage = new Storage(options, callback)
+
+// Wait for callback, then:
+storage.upload({
+  uploadCiphertext: true,
+  key: Buffer.from('key from console.log', 'hex')
+})
+```
+
+That's why `.upload()` expects a key when `uploadCiphertext` is `true`. By the way this library uses [Node Crypto](https://nodejs.org/api/crypto.html#crypto_crypto_randombytes_size_callback), which calls OpenSSL, which uses [AES-NI](https://en.wikipedia.org/wiki/AES_instruction_set), so encrypting should be fast on most computers.
