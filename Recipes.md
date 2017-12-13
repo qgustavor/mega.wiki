@@ -69,6 +69,7 @@ let storage = new Storage(options, callback)
 storage.upload({
   uploadCiphertext: true,
   // key will be used to encrypt the attributes
+  // it can be Buffer.alloc(32) if you prefer
   key: crypto.randomBytes(32)
 })
 ```
