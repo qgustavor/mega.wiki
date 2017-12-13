@@ -38,7 +38,7 @@ Only loaded after `readyCallback()` or `ready` event fires.
 
 ## Methods:
 
-`.upload` and `.mkdir` methods maps to [`storage.root.upload`](MutableFile.md) and [`storage.root.mkdir`](MutableFile.md) methods.
+`.upload` and `.mkdir` methods maps to [`storage.root.upload`](MutableFile) and [`storage.root.mkdir`](MutableFile) methods.
 
 ### `.reload(cb)`
 
