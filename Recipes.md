@@ -69,7 +69,7 @@ let storage = new Storage(options, callback)
 storage.upload({
   uploadCiphertext: true,
   // key will be used to encrypt the attributes
-  // it can be Buffer.alloc(32) if you prefer
+  // avoid reusing keys (like using Buffer.alloc(32)): seems MEGA does some caching using keys
   key: crypto.randomBytes(32)
 })
 ```
