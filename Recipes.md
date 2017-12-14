@@ -61,17 +61,17 @@ I find hard someone having to do that, but maybe it's useful for someone as seem
 # Encrypting then uploading
 
 ```javascript
-// In the fast air gapped computer
 let encryptStream = encrypt()
 fs.readFileStream('filename.ext.enc')
 .pipe(encryptStream)
 .pipe(fs.createWriteStream('filename.ext'))
 
+// Get the generated key
 encryptStream.on('end', () => {
   console.log(encryptStream.key.toString('hex'))
 })
 
-// In the slow internet connected computer
+// Later upload the encrypted file
 let storage = new Storage(options, callback)
 
 // Wait for callback, then:
