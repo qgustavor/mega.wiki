@@ -58,25 +58,7 @@ fs.readFileStream('filename.ext.enc')
 
 I find hard someone having to do that, but maybe it's useful for someone as seems [tonistiigi](https://github.com/tonistiigi/mega) supported it (by exporting the `decrypt` function).
 
-# Uploading without encryption
-
-Make MEGA work like any other Cloud Hosting Service and save CPU cycles by not encrypting files.
-
-```javascript
-let storage = new Storage(options, callback)
-
-// Wait for callback, then:
-storage.upload({
-  uploadCiphertext: true,
-  // key will be used to encrypt the attributes
-  // avoid reusing keys (like using Buffer.alloc(32)): seems MEGA does some caching using keys
-  key: crypto.randomBytes(32)
-})
-```
-
 # Encrypting then uploading
-
-Maybe you want to encrypt in your air gapped fast computer then upload from a slow internet connected one:
 
 ```javascript
 // In the fast air gapped computer
@@ -99,4 +81,23 @@ storage.upload({
 })
 ```
 
-That's why `.upload()` expects a key when `uploadCiphertext` is `true`. By the way this library uses [Node Crypto](https://nodejs.org/api/crypto.html#crypto_crypto_randombytes_size_callback), which calls OpenSSL, which uses [AES-NI](https://en.wikipedia.org/wiki/AES_instruction_set), so encrypting should be fast on most computers.
+[tonistiigi's mega](https://github.com/tonistiigi/mega) also exported an `encrypt` function, so that's how you can use it.
+
+# Uploading without encryption
+
+Make MEGA work like any other file hosting service:
+
+```javascript
+let storage = new Storage(options, callback)
+
+// Wait for callback, then:
+storage.upload({
+  uploadCiphertext: true,
+  // This key will be used to encrypt the attributes
+  // Avoid reusing keys (like using `Buffer.alloc(32)`)
+  // as seems MEGA does some caching on they.
+  key: crypto.randomBytes(32)
+})
+```
+
+To download do the ["Downloading then decrypting"](#downloading-then-decrypting) steps. If you want to link files uploaded in this way use [Direct MEGA](https://github.com/qgustavor/direct-mega).
