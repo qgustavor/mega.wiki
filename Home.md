@@ -25,6 +25,7 @@ file.loadAttributes((error, file) => {
 * [File](File): allows access to *shared* files and folders
 * [MutableFile](MutableFile): extends File allowing to change file metadata
 
-## Implementation notes:
+## Other pages
 
 * [Security model](Security-Model)
+* [Code recipes and examples](Recipes)
