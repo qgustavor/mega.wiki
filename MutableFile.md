@@ -49,6 +49,16 @@ Create a new folder inside the current folder.
 * `attributes`: object of file attributes
 * `key`: encryption key, Buffer or string; 256bit; only used internally (when sharing folders other key is used)
 
+### `.importFile(File | URL, callback)`
+
+Import a file to the specified folder. It accepts File objects (from `new File`) or URLs of shared files.
+
+```javascript
+folder.importFile('https://mega.nz/#!...', (err, file) => {
+  // `file` is a instance of MutableFile
+})
+```
+
 ### `.link([options], callback)` / `.shareFolder([options], callback)`
 
 Make download link for a file or folder. `.shareFolder` only works for folders, `.link` works for both (but calls `.shareFolder` internally).
