@@ -48,6 +48,18 @@ Reloads files tree. No need to call this if `autoload` is used.
 
 Logins to MEGA. No need to call this if `autologin` is used.
 
+### `.getAccountInfo(cb)`
+
+Get info related to account and quota usage. It returns a object with the following properties:
+
+* `type`: the account type
+* `spaceUsed`: the space used by the account, in bytes
+* `spaceTotal`: the total space avaliable, in bytes
+* `downloadBandwidthUsed`: the bandwidth quota used, in bytes
+* `downloadBandwidthTotal`: the total bandwidth quota avaliable, in bytes
+* `sharedBandwidthUsed`: the shared bandwidth quota used, in bytes
+* `sharedBandwidthLimit`: the total shared bandwidth quota avaliable, in bytes
+
 ## Events:
 
 These events fire on file changes when `keepalive` is used. The changes can be triggered from any session connected to the same account.
