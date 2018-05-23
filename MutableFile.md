@@ -122,7 +122,7 @@ file.rename('hello-world.txt', (err) => {
 
 ### `.setLabel(label, callback)`
 
-Set file's label, where `label` can be a number between 0 and 7 or a valid label color from `File.LABEL_NAMES` ('red', 'orange', 'yellow', 'green', 'blue', 'purple' and 'grey').
+Set file's label, where `label` can be a number between 0 and 7 or a valid label color the following: 'red', 'orange', 'yellow', 'green', 'blue', 'purple' and 'grey'.
 
 ```javascript
 file.setLabel('red', (err) => {
