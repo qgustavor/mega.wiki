@@ -28,12 +28,14 @@ Upload a file to the folder. You can pass in buffer data or just pipe data into 
 * `size`: file size. Note that because MEGA's API needs final data length before uploading can start, streaming only fully works if you specify the size of your data. Otherwise it needs to first buffer your data to determine the size
 * `thumbnailImage`: the Buffer or Stream of the thumbnail image
 * `previewImage`: the Buffer or Stream of the preview image
+* `maxConnections`: the number of parallel connections is defined (default: 4);
+* `initialChunkSize`: first chunk size, in bytes (default: 128KB);
+* `chunkSizeIncrement`: how many bytes to increment each time (default: 128KB);
+* `maxChunkSize`: maximum chunk size, in bytes (max 1MB);
 
-Thumbnail images are 120px x 120px JPEG images with 70% quality. Preview images are JPEG images with a maximum width and height size of 1000px and 75% quality.
+Thumbnail images are 120px x 120px JPEG images with 70% quality. Preview images are JPEG images with a maximum width and height size of 1000px and 75% quality. Please use those settings to avoid breaking compatibility with other MEGA clients. This library don't generates neither preview or thumbnail images, only provides a way to uploading those.
 
-By the way: currently the web client doesn't verifies the file format, it only loads the image into a  `<img>`, so you can upload even a animated gif, but as it can break things (like the mobile clients and future versions of the web client) avoid doing that.
-
-Note that this library don't generates neither preview or thumbnail images, only provides a way to uploading those. Those can be generated in Node using ImageMagick or GraphicsMagick and in browser using `<canvas>`.
+Uploading data without encryption is supported and [is documented here](../Recipes#uploading-without-encryption).
 
 ### `.mkdir(options | name, callback)`
 
