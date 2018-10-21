@@ -33,10 +33,10 @@ let filename = 'filename.ext'
 let start = fs.statSync(filename).size
 
 file.download({ start })
-.pipe(fs.createWriteStream(filename, {
-  flags: 'r+', // <= set it to prevent it from overwriting the file
-  start
-}))
+  .pipe(fs.createWriteStream(filename, {
+    flags: 'r+', // <= set it to prevent it from overwriting the file
+    start
+  }))
 ```
 
 # Downloading then decrypting
@@ -48,12 +48,12 @@ let file = File.fromURL(url)
 
 // Download it using cipher
 file.download({ cipher: true })
-.pipe(fs.createWriteStream('filename.ext.enc'))
+  .pipe(fs.createWriteStream('filename.ext.enc'))
 
 // Later decrypt it using decrypt
 fs.readFileStream('filename.ext.enc')
-.pipe(decrypt('base64 file key'))
-.pipe(fs.createWriteStream('filename.ext'))
+  .pipe(decrypt('base64 file key'))
+  .pipe(fs.createWriteStream('filename.ext'))
 ```
 
 I find hard someone having to do that, but maybe it's useful for someone as seems [tonistiigi](https://github.com/tonistiigi/mega) supported it (by exporting the `decrypt` function).
@@ -62,9 +62,9 @@ I find hard someone having to do that, but maybe it's useful for someone as seem
 
 ```javascript
 let encryptStream = encrypt()
-fs.readFileStream('filename.ext.enc')
-.pipe(encryptStream)
-.pipe(fs.createWriteStream('filename.ext'))
+fs.readFileStream('filename.ext')
+  .pipe(encryptStream)
+  .pipe(fs.createWriteStream('filename.ext.enc'))
 
 // Get the generated key
 encryptStream.on('end', () => {
@@ -95,9 +95,9 @@ storage.upload({
   uploadCiphertext: true,
   // This key will be used to encrypt the attributes
   // Avoid reusing keys (like using `Buffer.alloc(32)`)
-  // as seems MEGA does some caching on they.
+  // as seems MEGA does some kind of caching on those
   key: crypto.randomBytes(32)
 })
 ```
 
-To download do the ["Downloading then decrypting"](#downloading-then-decrypting) steps. If you want to link files uploaded in this way use [Direct MEGA](https://github.com/qgustavor/direct-mega).
+To download do the ["Downloading then decrypting"](#downloading-then-decrypting) steps.
