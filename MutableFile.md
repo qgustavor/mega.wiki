@@ -12,13 +12,13 @@ storage.root.children[0] // the first file in the root of the storage
 
 ## Methods:
 
-### `.upload(options | name, [buffer], [callback])`
+### `.upload(options | name, [data], [callback])`
 
 ```javascript
 fs.createReadStream('myfile.txt').pipe(folder.upload('myfile.txt'))
 ```
 
-Upload a file to the folder. You can pass in buffer data or just pipe data into it. Callback returns uploaded file object. If you don't specify callback you can listen for `complete` event to get the file handle.
+Upload a file to the folder. You can pass a buffer, string or stream as data. You can also leave omit it then pipe data into it. Callback returns uploaded file object. If you don't specify callback you can listen for `complete` event to get the file handle.
 
 **Supported options:**
 
