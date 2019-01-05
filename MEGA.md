@@ -2,7 +2,7 @@ The entry point of the library is the MEGA object. It offers aliases to other ob
 
 ## `Storage`
 
-Alias to [`Storage`](Storage.md)
+Alias to [`Storage`](Storage)
 
 ## `File`
 
