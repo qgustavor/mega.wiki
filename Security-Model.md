@@ -10,7 +10,7 @@ TL;DR: don't use [`Storage`](Storage) in a web page.
 
 MEGA allows access to some file and folder metadata without needing encryption keys. Because this detail this library don't requires specifying encryption keys.
 
-If your use case needs access to decrypted data assert the existence of `file.key`. Not all use cases need it, like checking if a folder exists or if folder contents were modified. Working example: the folder2rss tool, in order to provide users more privacy, works [with keys](https://tinyurl.com/folder2rss?81skTRYK!Ybk7gc4oQfbOM_5P3POzcw) and [without encryption keys](https://tinyurl.com/folder2rss?81skTRYK).
+If your use case needs access to decrypted data assert the existence of `file.key`. Not all use cases need it, like a tool which just checks if a folder exists and/or its contents were changed.
 
 ## Just some data is encrypted
 
