@@ -137,7 +137,7 @@ file.setLabel('red', (err) => {
 Set file as favorite is `isFavorite` is `true`
 
 ```javascript
-file.isFavorite(true, (err) => {
+file.setFavorite(true, (err) => {
   // file is now a favorite
 })
 ```
