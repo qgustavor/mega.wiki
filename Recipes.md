@@ -1,3 +1,20 @@
+# Downloading shared files using account limits
+
+Files created with `new File` and `File.fromURL` by default use a non-logged API instance and can be quite limited. To work around those limits accounts can be used, so downloading will use the limits from those:
+
+```javascript
+// First log in
+const storage = new Storage({ ... })
+
+// Then get a shared file
+const sharedFile = File.fromURL('https://mega.nz/...')
+
+// Finally replace the non-logged API instance with the logged instance
+sharedFile.api = storage.api
+
+// Now downloading the shared file will use account limits instead of the default ones
+```
+
 # Setting request configuration
 
 [request](https://www.npmjs.com/package/request) is used to handle HTTP(s) connections with MEGA servers. It can be configured like this:
