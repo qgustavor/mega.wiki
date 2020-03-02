@@ -49,7 +49,7 @@ Create a new folder inside the current folder.
 
 * `name`: directory name, *required*
 * `attributes`: object of file attributes
-* `key`: encryption key, Buffer or string; 256bit; only used internally (when sharing folders other key is used)
+* `key`: encryption key, Buffer or string; 128 bit; only used internally (when sharing folders other key is used)
 
 ### `.importFile(File | URL, callback)`
 
