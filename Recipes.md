@@ -4,15 +4,15 @@ Files created with `new File` and `File.fromURL` by default use a non-logged API
 
 ```javascript
 // First log in
-const storage = new Storage({ ... })
+const storage = new Storage(options, callback)
 
-// Then get a shared file
-const sharedFile = File.fromURL('https://mega.nz/...')
+// Wait for the callback then get a shared file
+const sharedFile = File.fromURL(url)
 
 // Finally replace the non-logged API instance with the logged instance
 sharedFile.api = storage.api
 
-// Now downloading the shared file will use account limits instead of the default ones
+// Now downloading the shared file will use the limits from that account
 ```
 
 # Setting request configuration
