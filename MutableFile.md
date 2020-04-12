@@ -16,9 +16,13 @@ storage.root.children[0] // the first file in the root of the storage
 
 ```javascript
 fs.createReadStream('myfile.txt').pipe(folder.upload('myfile.txt'))
+
+folder.upload('myfile.txt', 'Hello world!', (error, uploadedFile) => {})
 ```
 
-Upload a file to the folder. You can pass a buffer, string or stream as data. You can also leave omit it then pipe data into it. Callback returns uploaded file object. If you don't specify callback you can listen for `complete` event to get the file handle.
+Upload a file to a folder.
+
+To input data you can input a buffer, string or stream in the data argument or, as it returns a [stream](https://nodejs.org/api/stream.html), pipe data into it. To handle upload completion or errors you can either use the callback, which will return either an error as its first argument or the uploaded file instance as its second, or, if you don't specify a callback, listen for `complete` and `error` events.
 
 **Supported options:**
 
@@ -36,6 +40,9 @@ Upload a file to the folder. You can pass a buffer, string or stream as data. Yo
 Thumbnail images are 120px x 120px JPEG images with 70% quality. Preview images are JPEG images with a maximum width and height size of 1000px and 75% quality. Please use those settings to avoid breaking compatibility with other MEGA clients. This library don't generates neither preview or thumbnail images, only provides a way to uploading those.
 
 Uploading data without encryption is supported and [is documented here](../Recipes#uploading-without-encryption).
+
+The upload stream is always returned even when a callback is specified. Standard events for [Writable
+ Streams](https://nodejs.org/api/stream.html#stream_class_stream_writable), like `error` and `finish`, and methods, like `.pipe()` and `.write()`, work normally.
 
 ### `.mkdir(options | name, callback)`
 
