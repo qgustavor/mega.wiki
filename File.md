@@ -16,7 +16,7 @@ let file = new File(options)
 
 ## Supported options:
 
-If a string is passed it needs to be a shared MEGA url. It can be a `https://mega.co.nz` or a `https://mega.nz` file.
+If a string is passed it needs to be a shared MEGA url. It can be a `https://mega.co.nz` or a `https://mega.nz` file. The new URL format with `/file/` or `/folder/` is also supported.
 
 If an object is passed it needs to have the options below:
 
