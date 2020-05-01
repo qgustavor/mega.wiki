@@ -41,7 +41,7 @@ storage.login(callback)
 
 # Resuming a download
 
-When a download fails it will stop the stream. You need to create other stream in order to resume it:
+When a download fails it will stop the stream you need to create other stream in order to resume it:
 
 ```javascript
 let file = File.fromURL(url)
