@@ -18,7 +18,7 @@ let storage = new Storage(options, [callback])
 * `email` - User login email.
 * `password` - User password.
 * `keepalive` - Keep connection open to receive server-to-client requests that will be mapped to events. Defaults to `true`.
-* `autologin` - Logins to MEGA. Defaults to `true`. Set to `false` if you want to change request options, like proxy.
+* `autologin` - Logins to MEGA. Defaults to `true`. Set to `false` if you want to change request options, like proxy, [like shown here](https://github.com/qgustavor/mega/wiki/Recipes#setting-request-configuration).
 * `autoload` - Load in file structure. Defaults to `true`.
 
 Temporary accounts aren't supported. Trying to login without an email or password will throw an error.
