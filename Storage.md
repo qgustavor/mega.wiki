@@ -21,7 +21,7 @@ let storage = new Storage(options, [callback])
 * `autologin` - Logins to MEGA. Defaults to `true`. Set to `false` if you want to change request options, like proxy.
 * `autoload` - Load in file structure. Defaults to `true`.
 
-Temporary accounts aren't supported. Tying to login without an email or password will throw an error.
+Temporary accounts aren't supported. Trying to login without an email or password will throw an error.
 
 ## Properties:
 
