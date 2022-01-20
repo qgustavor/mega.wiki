@@ -29,7 +29,7 @@ To input data you can input a buffer, string or stream in the data argument or, 
 * `name`: file name, *required*
 * `attributes`: object of file attributes
 * `key`: encryption key, Buffer or string; 192 bit; because MAC verification part of it be different in final key
-* `size`: file size. Note that because MEGA's API needs final data length before uploading can start, streaming only fully works if you specify the size of your data. Otherwise it needs to first buffer your data to determine the size
+* `size`: file size. **This is important:** MEGA's API needs final data length before uploading can start, streaming only fully works if you specify the size of your data. Otherwise it needs to first buffer your data to determine the size. Set this variable **always** where possible!
 * `thumbnailImage`: the Buffer or Stream of the thumbnail image
 * `previewImage`: the Buffer or Stream of the preview image
 * `maxConnections`: the number of parallel connections is defined (default: 4);
