@@ -98,7 +98,7 @@ storage.upload({
 })
 ```
 
-[tonistiigi's mega](https://github.com/tonistiigi/mega) also exported an `encrypt` function, so that's how you can use it.
+[tonistiigi's mega](https://github.com/tonistiigi/mega) also exported an `encrypt` function, so that's how you can use it. Do **not** forget the `size` option when uploading!
 
 # Uploading without encryption
 
@@ -117,4 +117,4 @@ storage.upload({
 })
 ```
 
-To download do the ["Downloading then decrypting"](#downloading-then-decrypting) steps.
+To download do the ["Downloading then decrypting"](#downloading-then-decrypting) steps. Do **not** forget the `size` option when uploading!
